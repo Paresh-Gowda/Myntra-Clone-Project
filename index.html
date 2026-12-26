@@ -1,91 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+
     <title>Myntra Clone</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-</head>
-<body>
-    <header>
-        <div class="logo-container">
-            <a href="#"><img class="myntra-home" src="images/myntra-logo.webp" alt="Myntra Home"></a>
-        </div>
-        <nav class="nav-bar">
-            <a href="#">Men</a>
-            <a href="#">Women</a>
-            <a href="#">Kids</a>
-            <a href="#">Home & Living</a>
-            <a href="#">Beauty</a>
-            <a href="#">Studio <sup>New</sup></a>
-        </nav>
-        <div class="search-bar">
-            <span class="material-symbols-outlined search-icon">search</span>
-            <input class="search-input" placeholder="Search for products, brands and more">
-        </div>
-        <div class="action-bar">
-            <div class="action-container">
-                <span class="material-symbols-outlined action-icon">person</span>
-                <span class="action-name">Profile</span>
-            </div>
-            <div class="action-container">
-                <span class="material-symbols-outlined action-icon">favorite</span>
-                <span class="action-name">Wishlist</span>
-            </div>
-            <div class="action-container">
-                <span class="material-symbols-outlined action-icon">shopping_bag</span>
-                <span class="action-name">Bag</span>
-            </div>
-        </div>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <header class="header" id="header">
+      <button
+        class="menu-toggle icon-button"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <div class="logo-container">
+        <a href="#" aria-label="Home">
+          <img class="myntra-home" src="images/myntra-logo.webp" alt="Myntra" />
+        </a>
+      </div>
+
+      <nav class="nav-bar" id="navBar">
+        <button data-category="Men">Men</button>
+        <button data-category="Women">Women</button>
+        <button data-category="Kids">Kids</button>
+        <button data-category="Home & Living">Home & Living</button>
+        <button data-category="Beauty">Beauty</button>
+        <button data-category="All">Studio</button>
+      </nav>
+
+      <div class="search-bar">
+        <span class="material-symbols-outlined">search</span>
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search for products and categories"
+          aria-label="Search products"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="action-bar">
+        <button class="action-container" id="profileButton">
+          <span class="material-symbols-outlined">person</span>
+          <span class="action-name">Profile</span>
+        </button>
+
+        <button class="action-container" id="wishlistButton">
+          <span class="material-symbols-outlined">favorite</span>
+          <span class="action-name">Wishlist</span>
+          <span class="badge" id="wishlistCount" hidden>0</span>
+        </button>
+
+        <button class="action-container" id="bagButton">
+          <span class="material-symbols-outlined">shopping_bag</span>
+          <span class="action-name">Bag</span>
+          <span class="badge" id="bagCount" hidden>0</span>
+        </button>
+      </div>
     </header>
+
+    <!-- MAIN -->
+
     <main>
-        <div class="banner-container">
-            <img class="banner-image" src="images/banner.jpg" alt="Main Banner">
+      <section class="banner-container">
+        <a href="#offers">
+          <img
+            class="banner-image"
+            src="images/banner.jpg"
+            alt="Featured fashion collection"
+            fetchpriority="high"
+          />
+        </a>
+      </section>
+
+      <!-- OFFERS -->
+
+      <section class="shopping-section" id="offers">
+        <div class="section-header reveal">
+          <h2 class="category-heading">Medal Worthy Brands to Bag</h2>
+
+          <button id="resetFilters" class="reset-button">View All</button>
         </div>
-        <div class="category-heading">MEDAL WORTHY BRANDS TO BAG</div>
-        <div class="category-item">
-            <a href="#"><img class="sale-item" src="images/offers/1.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/2.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/3.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/4.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/5.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/6.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/7.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/8.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/9.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/10.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/11.png"></a>
-            <a href="#"><img class="sale-item" src="images/offers/12.png"></a>
+
+        <div class="filter-toolbar reveal">
+          <div class="filter-buttons" id="filterButtons"></div>
+
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="default">Recommended</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
         </div>
-        <div class="category-heading">SHOP BY CATEGORY</div>
-        <div class="category-item">
-            <a href="#"><img class="sale-item" src="images/categories/1.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/2.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/3.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/4.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/5.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/6.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/7.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/8.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/9.jpg"></a>
-            <a href="#"><img class="sale-item" src="images/categories/10.jpg"></a>
+
+        <p id="resultCount" class="result-count" role="status"></p>
+
+        <div class="category-item" id="offersGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="material-symbols-outlined">search_off</span>
+          <h3>No products found</h3>
+          <p>Try searching for something else.</p>
         </div>
+      </section>
+
+      <!-- CATEGORIES -->
+
+      <section class="shopping-section">
+        <div class="section-header reveal">
+          <h2 class="category-heading">Shop By Category</h2>
+        </div>
+
+        <div class="category-item categories-grid" id="categoriesGrid"></div>
+      </section>
     </main>
+
+    <!-- FOOTER -->
+
     <footer>
-        <div class="footer-container">
-            <div class="footer-column">
-                <h3>ONLINE SHOPPING</h3>
-                <a href="#">Men</a>
-                <a href="#">Women</a>
-                <a href="#">Kids</a>
-                <a href="#">Home & Living</a>
-                <a href="#">Beauty</a>
-                <a href="#">Gift Card</a>
-                <a href="#">Myntra Insider</a>
-            </div>
+      <div class="footer-container">
+        <div class="footer-column footer-brand">
+          <img class="footer-logo" src="images/myntra-logo.webp" alt="Myntra" />
+
+          <p>Fashion, lifestyle and everyday essentials.</p>
+          <p>Independent frontend project.</p>
         </div>
-        <hr>
-        <div class="copyright">© 2025 www.myntra.com. All rights reserved. Paresh R
+
+        <div class="footer-column">
+          <h3>ONLINE SHOPPING</h3>
+
+          <button data-category="Men">Men</button>
+          <button data-category="Women">Women</button>
+          <button data-category="Kids">Kids</button>
+          <button data-category="Home & Living">Home & Living</button>
+          <button data-category="Beauty">Beauty</button>
         </div>
+
+        <div class="footer-column">
+          <h3>YOUR ACCOUNT</h3>
+
+          <button id="footerProfile">Profile</button>
+          <button id="footerWishlist">Wishlist</button>
+          <button id="footerBag">Shopping Bag</button>
+        </div>
+      </div>
+
+      <div class="copyright">&copy; 2026 Paresh R. All Rights Reserved.</div>
     </footer>
-</body>
+
+    <!-- PRODUCT / ACCOUNT / CART DIALOG -->
+
+    <dialog id="shoppingDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-header">
+        <h2 id="dialogTitle"></h2>
+
+        <button class="icon-button" id="closeDialog" aria-label="Close dialog">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="dialog-content" id="dialogContent"></div>
+    </dialog>
+
+    <!-- NOTIFICATIONS -->
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- BACK TO TOP -->
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+  </body>
 </html>
